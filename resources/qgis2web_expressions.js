@@ -803,3 +803,26 @@ function exp_label_Sawah_6_eval_expression(context) {
         return 'Sawah';
     }
 }
+
+
+function exp_label_batas_wilayah_18_eval_expression(context) {
+    // CASE WHEN id = 1 THEN 'Bancarkembar' WHEN id = 2 THEN 'Sumampir' END
+
+    var feature = context.feature;
+    function _CASE() {
+    if (feature.get('id')  == 1) {
+          return 'Bancarkembar';
+        }
+        else if (feature.get('id')  == 2) {
+          return 'Sumampir';
+        }
+    else {
+     return null;
+    }
+    };
+    if (feature.properties) {
+        return _CASE();
+    } else {
+        return _CASE();
+    }
+}

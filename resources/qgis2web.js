@@ -4,12 +4,15 @@ var map = new ol.Map({
     renderer: 'canvas',
     layers: layersList,
     view: new ol.View({
-        @VIEW@
+        constrainResolution: false,
+        maxZoom: 28,
+        minZoom: 1,
+        
     })
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit(@BOUNDS@, map.getSize());
+map.getView().fit([12159758.300438, -827461.447519, 12163529.890147, -825561.975361], map.getSize());
 
 //change cursor
 function pointerOnFeature(evt) {
@@ -144,8 +147,8 @@ var featureOverlay = new ol.layer.Vector({
     updateWhileInteracting: true // optional, for instant visual feedback
 });
 
-var doHighlight = @DOHIGHLIGHT@;
-var doHover = @ONHOVER@;
+var doHighlight = false;
+var doHover = false;
 
 function createPopupField(currentFeature, currentFeatureKeys, layer) {
     var popupText = '';
@@ -291,7 +294,7 @@ function onPointerMove(evt) {
                     highlightStyle = new ol.style.Style({
                         image: new ol.style.Circle({
                             fill: new ol.style.Fill({
-                                color: "@HIGHLIGHTFILL@"
+                                color: "rgba(255, 255, 0, 1.00)"
                             }),
                             radius: radius
                         })
@@ -302,7 +305,7 @@ function onPointerMove(evt) {
 
                     highlightStyle = new ol.style.Style({
                         stroke: new ol.style.Stroke({
-                            color: '@HIGHLIGHTFILL@',
+                            color: 'rgba(255, 255, 0, 1.00)',
                             lineDash: null,
                             width: featureWidth
                         })
@@ -311,7 +314,7 @@ function onPointerMove(evt) {
                 } else {
                     highlightStyle = new ol.style.Style({
                         fill: new ol.style.Fill({
-                            color: '@HIGHLIGHTFILL@'
+                            color: 'rgba(255, 255, 0, 1.00)'
                         })
                     })
                 }
@@ -493,35 +496,35 @@ var topRightContainerDiv = document.getElementById('top-right-container')
 var bottomRightContainerDiv = document.getElementById('bottom-right-container')
 
 //title
-@TITLE@
+
 //abstract
-@ABSTRACT@
+
 
 //geolocate
-@GEOLOCATEHEAD@
-@GEOLOCATE@
+
+
 
 //measurement
-@MEASURECONTROL@
-@MEASURING@
-@MEASURE@
-@MEASUREUNIT@
+
+
+
+
 
 //geocoder
-@GEOCODINGSCRIPT@
+
 
 //layer search
-@LAYERSEARCH@
+
 
 //scalebar
-@SCALEBAR@
+
 
 //layerswitcher
-@LAYERSLIST@
 
-@MAPUNITLAYERS@
-@M2PX@
-@GRID@
+
+
+
+
 
 //attribution
 var bottomAttribution = new ol.control.Attribution({
