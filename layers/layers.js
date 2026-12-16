@@ -360,7 +360,10 @@ var jsonSource_batas_wilayah_18 = new ol.source.Vector({
 jsonSource_batas_wilayah_18.addFeatures(features_batas_wilayah_18);
 var lyr_batas_wilayah_18 = new ol.layer.Vector({
                 declutter: false,
-                source:jsonSource_batas_wilayah_18, 
+                source:jsonSource_batas_wilayah_18,
+maxResolution:28004.466152261964,
+ minResolution:2.8004466152261966,
+
                 style: style_batas_wilayah_18,
                 popuplayertitle: 'batas_wilayah',
                 interactive: true,
